@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Roho Safi is a student wellbeing space with emotional check-ins, coping activities, learning resources and support guidance.">
+  <title>Roho Safi — Student Wellbeing</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Roho Safi home"><span class="brand-mark">🌿</span><span>Roho Safi<small>Student wellbeing, worldwide</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav id="mainNav" class="main-nav" aria-label="Main navigation">
+      <a href="#checkin">Check-in</a><a href="#tools">Wellbeing tools</a><a href="#learn">Learn</a><a href="#assistant">AI assistant</a><a href="#support">Find support</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">A supportive space for every student</span>
+        <h1>Your wellbeing matters.<br><em>Every step counts.</em></h1>
+        <p>Explore your emotions, try practical coping activities, learn about wellbeing and discover ways to reach trusted support—wherever you study.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#checkin">Start a check-in</a><a class="button button-quiet" href="#tools">Explore wellbeing tools</a></div>
+        <p class="small-note">You do not need to create an account to use these tools.</p>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a calm garden and sun" role="img"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="plant plant-one">✦</div><div class="plant plant-two">✿</div><div class="art-note">Take things<br>one step at a time.</div></div>
+    </section>
+
+    <section class="notice" aria-label="Important information"><strong>A note about this website</strong><p>Roho Safi offers general educational information and self-guided activities. It is not a medical service, crisis service or replacement for a counsellor or healthcare professional. If you feel unsafe or need urgent help, contact local emergency services and tell a trusted person nearby.</p></section>
+
+    <section class="section" id="checkin">
+      <div class="section-heading"><div><span class="eyebrow">01 · Pause and notice</span><h2>How are you feeling today?</h2><p>Choose the feeling that comes closest. You can select “not sure” too.</p></div></div>
+      <div class="emotion-picker" id="emotionPicker" role="group" aria-label="Choose an emotion">
+        <button class="emotion-choice" data-feeling="Happy"><span>😊</span>Happy</button>
+        <button class="emotion-choice" data-feeling="Calm"><span>😌</span>Calm</button>
+        <button class="emotion-choice" data-feeling="Anxious"><span>😟</span>Anxious</button>
+        <button class="emotion-choice" data-feeling="Stressed"><span>😣</span>Stressed</button>
+        <button class="emotion-choice" data-feeling="Overwhelmed"><span>😵</span>Overwhelmed</button>
+        <button class="emotion-choice" data-feeling="Sad"><span>😔</span>Sad</button>
+        <button class="emotion-choice" data-feeling="Tired"><span>😴</span>Tired</button>
+        <button class="emotion-choice" data-feeling="Not sure"><span>💭</span>Not sure</button>
+      </div>
+      <div class="result-panel" id="checkinResult" aria-live="polite"><strong>Your check-in is yours.</strong><p>Select a feeling to receive a gentle suggestion. Your choice is not a diagnosis.</p></div>
+    </section>
+
+    <section class="section section-tint" id="tools">
+      <div class="section-heading"><div><span class="eyebrow">02 · Practical tools</span><h2>Small activities for difficult moments</h2><p>Choose an activity that feels manageable right now.</p></div></div>
+      <div class="tool-grid">
+        <article class="tool-card"><div class="tool-icon">🌬️</div><h3>Breathing space</h3><p>Follow a gentle visual breathing guide for one or three minutes.</p><button class="text-button" data-open="breathingModal">Try breathing exercise →</button></article>
+        <article class="tool-card"><div class="tool-icon">📝</div><h3>Reflection journal</h3><p>Write a private reflection or use a prompt to organise your thoughts.</p><button class="text-button" data-open="journalModal">Open journal →</button></article>
+        <article class="tool-card"><div class="tool-icon">🧠</div><h3>Wellbeing quiz</h3><p>Check your understanding of emotions, stress and supportive habits.</p><button class="text-button" data-open="quizModal">Take the quiz →</button></article>
+        <article class="tool-card"><div class="tool-icon">🧭</div><h3>Find a next step</h3><p>Explore ways to ask for help from someone you trust.</p><a class="text-button" href="#support">Explore support →</a></article>
+      </div>
+    </section>
+
+    <section class="section" id="learn">
+      <div class="section-heading"><div><span class="eyebrow">03 · Understand your feelings</span><h2>Learn about emotions</h2><p>Emotions are human experiences. They can change, overlap and feel different for everyone.</p></div></div>
+      <label class="search-label" for="emotionSearch">Search emotions</label><input id="emotionSearch" class="search-input" type="search" placeholder="Try anxious, lonely, angry…" autocomplete="off">
+      <div class="emotion-library" id="emotionLibrary">
+        <article class="learn-card" data-search="anxious anxiety worry uncertainty"><span>😟</span><h3>Anxious</h3><p>Worry about what might happen or uncertainty about a situation.</p><p><b>Try:</b> Name what is within your control and choose one small next step.</p></article>
+        <article class="learn-card" data-search="stressed pressure tension"><span>😣</span><h3>Stressed</h3><p>Feeling under pressure when demands seem greater than the resources or time available.</p><p><b>Try:</b> Pause, break a task into smaller parts and take a short rest.</p></article>
+        <article class="learn-card" data-search="overwhelmed too much overloaded"><span>😵</span><h3>Overwhelmed</h3><p>Feeling that many demands or feelings are arriving at once.</p><p><b>Try:</b> Write down what is on your mind and choose just one manageable task.</p></article>
+        <article class="learn-card" data-search="sad sadness disappointed"><span>😔</span><h3>Sad</h3><p>A low or heavy feeling that can come with loss, disappointment or change.</p><p><b>Try:</b> Give yourself time and consider talking with someone supportive.</p></article>
+        <article class="learn-card" data-search="lonely loneliness disconnected"><span>🥺</span><h3>Lonely</h3><p>Feeling disconnected or wishing for more meaningful contact.</p><p><b>Try:</b> Reach out to a trusted person or join a positive shared activity.</p></article>
+        <article class="learn-card" data-search="angry anger frustrated"><span>😠</span><h3>Angry</h3><p>A strong response that may appear when something feels unfair or frustrating.</p><p><b>Try:</b> Give yourself a pause before responding and explain what bothered you.</p></article>
+        <article class="learn-card" data-search="tired fatigue exhausted"><span>😴</span><h3>Tired</h3><p>Low energy or difficulty concentrating can have many causes.</p><p><b>Try:</b> Take a break and consider whether you need rest, food, water or support.</p></article>
+        <article class="learn-card" data-search="nervous fear presentation exam"><span>😬</span><h3>Nervous</h3><p>Uneasy anticipation before an event, change or challenge.</p><p><b>Try:</b> Prepare what you can and focus on the next step, not the whole event.</p></article>
+        <article class="learn-card" data-search="confused uncertain unsure"><span>💭</span><h3>Confused</h3><p>Not being sure what you think, feel or should do next.</p><p><b>Try:</b> Write down the choices and ask a trusted person for another perspective.</p></article>
+        <article class="learn-card" data-search="embarrassed shame awkward"><span>😳</span><h3>Embarrassed</h3><p>Feeling self-conscious after an awkward moment or mistake.</p><p><b>Try:</b> Remember that everyone makes mistakes; focus on what you can learn.</p></article>
+        <article class="learn-card" data-search="happy joy excited"><span>😊</span><h3>Happy</h3><p>A positive feeling that may come from connection, achievement or enjoyment.</p><p><b>Try:</b> Notice what contributed to it and consider sharing it with someone.</p></article>
+        <article class="learn-card" data-search="not sure unnamed mixed feelings"><span>🌱</span><h3>Hard to name</h3><p>Sometimes feelings are mixed or difficult to put into words.</p><p><b>Try:</b> Start with what you notice, without forcing a label.</p></article>
+      </div><p class="empty-state" id="noEmotionResults" hidden>No matching emotion found. Try another word.</p>
+    </section>
+
+    <section class="section section-tint" id="assistant">
+      <div class="section-heading"><div><span class="eyebrow">04 · Learn with an assistant</span><h2>Roho Safi AI assistant</h2><p>Ask general questions about emotions, study pressure, wellbeing habits or how to seek support.</p></div></div>
+      <div class="assistant-shell">
+        <div class="assistant-top"><div class="assistant-avatar">🌿</div><div><strong>Roho Safi guide</strong><small>Educational support · Not a counsellor</small></div><span class="status-dot">Ready</span></div>
+        <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-bubble bot"><b>Hello!</b><p>I can share general wellbeing information and suggest practical next steps. What would you like to understand today?</p></div></div>
+        <div class="suggested-prompts"><button class="prompt-chip">How can I manage study pressure?</button><button class="prompt-chip">What can I do when I feel overwhelmed?</button><button class="prompt-chip">How do I ask someone for help?</button></div>
+        <form id="chatForm" class="chat-form"><label class="sr-only" for="chatInput">Your message</label><input id="chatInput" maxlength="700" placeholder="Type a general wellbeing question…" required><button class="button button-primary" type="submit">Send</button></form>
+        <p class="chat-disclaimer">This starter assistant uses guided, pre-written responses and does not send messages to an AI service. Do not enter your name, address, school, contact details or private information. See README for how to connect a real AI service safely.</p>
+      </div>
+    </section>
+
+    <section class="section" id="support">
+      <div class="section-heading"><div><span class="eyebrow">05 · You do not have to do it alone</span><h2>Finding support where you live</h2><p>Support systems differ by country. A trusted adult or local professional can help you identify the right service.</p></div></div>
+      <div class="support-grid">
+        <article class="support-card"><span>🧑‍🏫</span><h3>At your school or college</h3><p>Consider speaking with a school counsellor, student support team, teacher, tutor or campus wellbeing service.</p></article>
+        <article class="support-card"><span>🏡</span><h3>People you trust</h3><p>A parent, caregiver, relative, coach or another trusted adult may help you work out what to do next.</p></article>
+        <article class="support-card"><span>🌍</span><h3>Local professional support</h3><p>Look for a licensed mental-health professional or a recognised health service in your country. Check credentials and confidentiality rules.</p></article>
+      </div>
+      <div class="urgent-panel"><h3>Need urgent help?</h3><p>If you or someone else is in immediate danger, contact your local emergency number now or go to the nearest emergency department. If possible, tell a trusted person nearby and stay with them. Roho Safi cannot provide emergency response.</p><p><a href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">Find a helpline by country at Find A Helpline</a> (check availability and service details in your location).</p></div>
+    </section>
+
+    <section class="section about-strip"><div><span class="eyebrow">Our purpose</span><h2>A wellbeing space for students everywhere.</h2><p>Roho Safi aims to make wellbeing information approachable, inclusive and useful across different countries, cultures, education systems and stages of student life.</p></div><a class="button button-quiet" href="about.html">About the project</a></section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">🌿</span><span>Roho Safi<small>Student wellbeing, worldwide</small></span></a><p>Educational information only. Not a substitute for professional care.</p><p>© <span id="year"></span> Roho Safi</p></footer>
+
+  <dialog class="modal" id="breathingModal"><div class="modal-head"><h2>Breathing space</h2><button class="icon-button" data-close aria-label="Close">✕</button></div><p>Keep your breathing comfortable. Do not force deep breaths. Stop if you feel dizzy or uncomfortable.</p><div class="breath-orb" id="breathOrb"><span id="breathInstruction">Ready?</span></div><div class="modal-actions"><label for="breathDuration">Duration</label><select id="breathDuration"><option value="60">1 minute</option><option value="180">3 minutes</option></select><button class="button button-primary" id="breathStart">Start</button><button class="button button-quiet" id="breathStop">Stop</button></div><p class="small-note" id="breathStatus" aria-live="polite">Choose a duration and start when ready.</p></dialog>
+
+  <dialog class="modal" id="journalModal"><div class="modal-head"><h2>Private reflection</h2><button class="icon-button" data-close aria-label="Close">✕</button></div><p>This journal saves entries only in this browser on this device. Anyone with access to this device/browser profile may be able to see them. Avoid recording identifying or highly sensitive details.</p><label for="journalPrompt">Choose a prompt</label><select id="journalPrompt"><option>What is taking up my thoughts today?</option><option>What is one thing that went okay today?</option><option>What is one small step I could take next?</option><option>What support might help me?</option></select><label for="journalText">Your reflection</label><textarea id="journalText" rows="5" maxlength="2000" placeholder="Write only what you feel comfortable keeping on this device…"></textarea><div class="modal-actions"><button class="button button-primary" id="saveJournal">Save on this device</button><button class="button button-quiet" id="clearJournal">Clear saved entry</button></div><p id="journalStatus" class="small-note" aria-live="polite"></p></dialog>
+
+  <dialog class="modal" id="quizModal"><div class="modal-head"><h2>Wellbeing knowledge quiz</h2><button class="icon-button" data-close aria-label="Close">✕</button></div><div id="quizContent"></div></dialog>
+</body>
+</html>
